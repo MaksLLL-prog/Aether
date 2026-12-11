@@ -1,0 +1,264 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-2: #e9ebef;
+  --hover: rgba(20, 24, 40, 0.07);
+  --text: #15171c;
+  --muted: #6b7280;
+  --line: rgba(20, 24, 40, 0.1);
+  --accent: #4f6bff;
+  --good: #1f9d63;
+  --private: #8b5cf6;
+  --radius: 10px;
+  --font: 'Inter', 'Geist', system-ui, -apple-system, 'Segoe UI', 'Noto Sans', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0e11;
+    --surface: #1a1c21;
+    --surface-2: #14151a;
+    --hover: rgba(255, 255, 255, 0.07);
+    --text: #e9eaee;
+    --muted: #8b90a0;
+    --line: rgba(255, 255, 255, 0.08);
+    --accent: #7c93ff;
+    --good: #4cc38a;
+    --private: #a78bfa;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.chrome {
+  height: 84px;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+/* ——— вкладки ——— */
+.tabstrip {
+  height: 38px;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 6px 8px 0;
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 0 1 220px;
+  height: 32px;
+  padding: 0 8px 0 10px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  color: var(--muted);
+  cursor: default;
+  transition: background 0.12s, color 0.12s;
+}
+.tab:hover {
+  background: var(--hover);
+}
+.tab.active {
+  background: var(--surface);
+  color: var(--text);
+}
+.tab.private .favicon {
+  color: var(--private);
+}
+.tab .favicon {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.tab .title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.tab .close {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.12s, background 0.12s;
+}
+.tab:hover .close,
+.tab.active .close {
+  opacity: 0.8;
+}
+.tab .close:hover {
+  background: var(--hover);
+  opacity: 1;
+}
+
+/* ——— панель инструментов ——— */
+.toolbar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  background: var(--surface);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--muted);
+  transition: background 0.12s, color 0.12s;
+}
+.icon-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.tabstrip .icon-btn {
+  margin-bottom: 1px;
+  width: 28px;
+  height: 28px;
+}
+
+.omnibox {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  margin: 0 8px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.omnibox.focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.omnibox .lead {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.omnibox input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  user-select: text;
+}
+.omnibox input::placeholder {
+  color: var(--muted);
+}
+
+.shield {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-left: 2px;
+  border-radius: 999px;
+  color: var(--good);
+  background: color-mix(in srgb, var(--good) 12%, transparent);
+}
+
+.star {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: color 0.12s, background 0.12s;
+}
+.star:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--text);
+}
+.star:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.star.on {
+  color: #f5b301;
+}
+.star.on :global(svg),
+.star.on svg {
+  fill: currentColor;
+}
+
+.icon-btn.dl {
+  position: relative;
+}
+.badge {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  line-height: 14px;
+  text-align: center;
+}
+
+:global(.spin),
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

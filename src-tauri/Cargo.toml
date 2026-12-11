@@ -1,0 +1,29 @@
+[package]
+name = "aether"
+version = "0.2.0"
+description = "Aether — минималистичный приватный браузер"
+edition = "2021"
+
+[lib]
+name = "aether_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# "unstable" включает multiwebview: несколько вебвью в одном окне (UI + вкладки)
+tauri = { version = "~2.13", features = ["unstable"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# локальное хранилище закладок, истории и загрузок (SQLite встроен в бинарник)
+rusqlite = { version = "0.32", features = ["bundled"] }
+# глобальные горячие клавиши уровня окна (Linux)
+gtk = "0.19"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,20 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Права интерфейса браузера (webview \"ui\").",
+  "webviews": ["ui"],
+  "permissions": [
+    "core:default",
+    "core:event:default",
+    "allow-get-state",
+    "allow-new-tab",
+    "allow-close-tab",
+    "allow-switch-tab",
+    "allow-navigate",
+    "allow-go-back",
+    "allow-go-forward",
+    "allow-reload",
+    "allow-toggle-bookmark",
+    "allow-open-page"
+  ]
+}
